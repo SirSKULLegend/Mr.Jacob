@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LinguaQuest — English Learning Platform</title>
+<style>
+:root{--bg:#f5f7fc;--ink:#17213b;--muted:#68738b;--brand:#5b5ce2;--brand2:#8585ff;--cyan:#19b8c8;--gold:#f5b942;--line:#e7eaf2;--card:#fff;--nav:#171d39;--green:#21a67a;--red:#d85b6a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Arial,sans-serif}button,input,select{font:inherit}button{cursor:pointer;border:0}.app{min-height:100vh}.sidebar{position:fixed;inset:0 auto 0 0;width:246px;background:var(--nav);color:#fff;padding:25px 17px;display:flex;flex-direction:column;z-index:5}.logo{display:flex;align-items:center;gap:10px;font-size:20px;font-weight:850;padding:4px 9px 28px}.logo-mark{width:36px;height:36px;border-radius:12px;background:linear-gradient(135deg,#7778ff,#22c4ca);display:grid;place-items:center;font-size:19px}.nav-label{color:#8e97b7;font-size:10px;letter-spacing:1.6px;font-weight:800;padding:12px 12px 8px}.nav button{display:flex;align-items:center;gap:12px;width:100%;padding:12px;border-radius:11px;background:transparent;color:#bfc5dc;text-align:left;margin:2px 0;font-weight:650}.nav button:hover,.nav button.active{background:#2a3155;color:white}.nav .ico{width:20px;text-align:center}.side-bottom{margin-top:auto}.side-note{background:#242c50;border:1px solid #343d68;border-radius:14px;padding:14px;color:#cbd1e8;font-size:12px;line-height:1.5}.side-note strong{display:block;color:#fff;margin-bottom:4px}.main{margin-left:246px;padding:27px 34px 50px;max-width:1600px}.topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:26px;gap:16px}.eyebrow{font-size:12px;color:var(--muted);font-weight:700}.topbar h1{font-size:25px;margin:3px 0 0;letter-spacing:-.6px}.user-area{display:flex;align-items:center;gap:12px}.role-switch{border:1px solid var(--line);background:#fff;border-radius:10px;padding:9px 11px;color:var(--ink);font-weight:700}.avatar{height:39px;width:39px;border-radius:13px;background:#e7e7ff;color:#4f50c9;display:grid;place-items:center;font-weight:850}.welcome{background:linear-gradient(115deg,#5053d9,#7778f4 60%,#5cbed1);border-radius:20px;padding:25px 28px;color:#fff;display:flex;justify-content:space-between;align-items:center;overflow:hidden;position:relative}.welcome:after{content:"✦";position:absolute;font-size:150px;color:#ffffff18;right:25%;top:-55px}.welcome h2{font-size:24px;margin:0 0 7px}.welcome p{margin:0;color:#e6e8ff;font-size:13px}.welcome .btn{background:#fff;color:#4f50c9;position:relative;z-index:1}.btn{border-radius:10px;padding:10px 15px;background:var(--brand);color:#fff;font-weight:750;font-size:13px}.btn:hover{filter:brightness(1.06)}.btn.secondary{background:#eef0ff;color:#5053cf}.btn.dark{background:var(--nav)}.btn.gold{background:var(--gold);color:#3b2a05}.btn.small{padding:7px 10px;font-size:12px}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:18px 0}.stat,.panel,.lesson,.teacher-card,.plan{background:var(--card);border:1px solid var(--line);border-radius:16px}.stat{padding:16px}.stat-top{display:flex;justify-content:space-between;color:var(--muted);font-size:12px;font-weight:700}.stat-icon{width:32px;height:32px;border-radius:10px;background:#f0f1ff;display:grid;place-items:center}.stat strong{font-size:25px;display:block;margin:9px 0 2px}.stat small{color:var(--muted)}.grid2{display:grid;grid-template-columns:1.45fr 1fr;gap:16px}.panel{padding:19px;margin-bottom:16px}.panel-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:15px}.panel h3{font-size:15px;margin:0}.panel-head span{font-size:12px;color:var(--muted)}.progress-line{height:8px;background:#edf0f6;border-radius:9px;overflow:hidden}.progress-line i{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,var(--brand),#28bfca)}.course-row{display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid var(--line)}.course-icon{height:42px;width:42px;border-radius:12px;background:#f0f1ff;display:grid;place-items:center;font-size:20px}.course-info{flex:1;min-width:0}.course-info strong{display:block;font-size:13px}.course-info small{color:var(--muted);font-size:11px}.course-row .btn{white-space:nowrap}.lesson-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}.lesson{padding:15px;position:relative;overflow:hidden}.lesson .emoji{font-size:25px}.lesson h4{margin:9px 0 5px;font-size:14px}.lesson p{font-size:11px;color:var(--muted);margin:0 0 12px}.lesson-footer{display:flex;justify-content:space-between;align-items:center;font-size:11px;color:var(--muted)}.locked{opacity:.78}.lock{position:absolute;right:12px;top:12px;background:#fff2d6;color:#94620b;padding:5px 8px;border-radius:20px;font-size:10px;font-weight:800}.tag{display:inline-block;border-radius:20px;background:#e9f8f2;color:#18845f;padding:4px 8px;font-size:10px;font-weight:800}.tag.purple{background:#eeeefe;color:#5354c9}.tag.gold{background:#fff4db;color:#94620b}.teacher-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.teacher-card{padding:17px}.teacher-head{display:flex;gap:11px;align-items:center}.teacher-avatar{width:47px;height:47px;border-radius:15px;background:#e8eaff;display:grid;place-items:center;font-size:22px}.teacher-card h4{margin:0 0 3px;font-size:14px}.teacher-card p{font-size:11px;color:var(--muted);margin:0}.teacher-card .bio{font-size:12px;line-height:1.5;margin:14px 0;color:#505a70}.teacher-meta{display:flex;justify-content:space-between;color:var(--muted);font-size:11px;margin-bottom:12px}.leader-row{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);font-size:12px}.rank{width:24px;color:var(--muted);font-weight:800}.leader-row strong{flex:1}.xp{color:#a66a00;font-weight:800}.plan-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.plan{padding:20px;position:relative}.plan.featured{border:2px solid var(--brand);box-shadow:0 8px 25px #5555df18}.plan h3{margin:0 0 7px}.price{font-size:28px;font-weight:850;margin:15px 0 3px}.price small{font-size:12px;color:var(--muted);font-weight:500}.plan ul{padding-left:18px;color:var(--muted);font-size:12px;line-height:2.1;min-height:110px}.notice{padding:12px 14px;border-radius:12px;background:#fff7e5;color:#805a13;font-size:12px;line-height:1.5;margin:14px 0}.form-card{max-width:520px;margin:40px auto;background:white;border:1px solid var(--line);border-radius:20px;padding:25px}.form-card label{display:block;font-size:12px;font-weight:750;margin:13px 0 6px}.form-card input,.form-card select{width:100%;padding:11px;border:1px solid var(--line);border-radius:9px;background:#fff}.hidden{display:none!important}.toast{position:fixed;bottom:20px;right:22px;background:#18203c;color:#fff;padding:12px 16px;border-radius:11px;box-shadow:0 8px 30px #0002;z-index:10;font-size:13px}.section-title{margin:22px 0 13px;font-size:17px}.muted{color:var(--muted)}.teacher-tools{display:flex;gap:8px;flex-wrap:wrap}.empty{padding:25px;text-align:center;color:var(--muted);font-size:13px}.footer{color:#9aa2b5;font-size:11px;text-align:center;margin-top:25px}
+@media(max-width:1000px){.sidebar{width:205px}.main{margin-left:205px;padding:22px}.stats{grid-template-columns:repeat(2,1fr)}.teacher-grid,.plan-grid{grid-template-columns:repeat(2,1fr)}.lesson-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:700px){.sidebar{position:static;width:auto;height:auto;padding:10px 12px;display:block}.logo{padding:3px 5px 9px}.nav{display:flex;overflow:auto;gap:4px}.nav-label,.side-bottom{display:none}.nav button{white-space:nowrap;width:auto;padding:9px 11px;font-size:12px}.main{margin:0;padding:17px 14px 35px}.topbar{align-items:flex-start}.topbar h1{font-size:20px}.role-switch{max-width:115px;font-size:11px}.welcome{padding:20px;gap:12px}.welcome h2{font-size:19px}.welcome .btn{font-size:11px;padding:9px}.grid2{grid-template-columns:1fr}.teacher-grid,.plan-grid{grid-template-columns:1fr}.lesson-grid{grid-template-columns:1fr 1fr}.stat{padding:12px}.stat strong{font-size:21px}}
+
+body.rtl{direction:rtl;font-family:Tahoma,Arial,sans-serif}
+body.rtl .sidebar{inset:0 0 0 auto}
+body.rtl .main{margin-left:0;margin-right:246px}
+body.rtl .nav button{text-align:right}
+body.rtl .nav .ico{text-align:center}
+body.rtl .welcome:after{right:auto;left:25%}
+body.rtl .lesson .lock{right:auto;left:12px}
+body.rtl .plan ul{padding-left:0;padding-right:18px}
+body.rtl .toast{right:auto;left:22px}
+body.rtl .topbar,body.rtl .panel-head,body.rtl .stat-top,body.rtl .course-row,body.rtl .lesson-footer{direction:rtl}
+body.rtl .course-info,body.rtl .teacher-card,body.rtl .panel,body.rtl .plan{text-align:right}
+body.rtl .teacher-meta{direction:rtl}
+body.rtl .form-card{text-align:right}
+@media(max-width:1000px){body.rtl .main{margin-right:205px}}
+@media(max-width:700px){body.rtl .main{margin-right:0}body.rtl .sidebar{position:static}body.rtl .nav{direction:rtl}body.rtl .toast{left:14px}}
+
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar">
+  <div class="logo"><div class="logo-mark">L</div> LinguaQuest</div>
+  <div class="nav-label">LEARNING SPACE</div>
+  <nav class="nav" id="nav">
+    <button class="active" data-page="dashboard"><span class="ico">⌂</span>Dashboard</button>
+    <button data-page="lessons"><span class="ico">▤</span>Lessons</button>
+    <button data-page="teachers"><span class="ico">◉</span>Teachers</button>
+    <button data-page="leaderboard"><span class="ico">♛</span>Leaderboard</button>
+    <button data-page="subscription"><span class="ico">✦</span>Subscription</button>
+    <button data-page="teacher"><span class="ico">▣</span>Teacher Studio</button>
+    <button data-page="games"><span class="ico">🎮</span>Games & Stories</button>
+  </nav>
+  <div class="side-bottom"><div class="side-note"><strong>Keep your streak alive! 🔥</strong>Complete one short lesson today and keep building your English confidence.</div></div>
+</aside>
+<main class="main">
+<header class="topbar">
+  <div><div class="eyebrow">YOUR ENGLISH JOURNEY</div><h1 id="pageTitle">Good morning, learner 👋</h1></div>
+  <div class="user-area"><button class="role-switch" id="langToggle" type="button" onclick="toggleLanguage()">العربية</button><select class="role-switch" id="roleSelect" aria-label="Switch demo role"><option value="student">Student view</option><option value="teacher">Teacher view</option><option value="admin">Admin view</option></select><div class="avatar" id="avatar">JD</div></div>
+</header>
+<section id="dashboardPage">
+  <div class="welcome"><div><h2>Learn English. Play. Level up.</h2><p>Small lessons, real progress, and rewards that keep you moving.</p></div><button class="btn" onclick="go('lessons')">Explore lessons →</button></div>
+  <div class="stats">
+    <div class="stat"><div class="stat-top">TOTAL XP <span class="stat-icon">⚡</span></div><strong id="xpValue">1,250</strong><small>+120 this week</small></div>
+    <div class="stat"><div class="stat-top">CURRENT LEVEL <span class="stat-icon">🏅</span></div><strong>Level 6</strong><small>English Explorer</small></div>
+    <div class="stat"><div class="stat-top">DAY STREAK <span class="stat-icon">🔥</span></div><strong>7 days</strong><small>You're on fire!</small></div>
+    <div class="stat"><div class="stat-top">COMPLETION <span class="stat-icon">🎯</span></div><strong>68%</strong><small>Course progress</small></div>
+  </div>
+  <div class="grid2">
+    <div class="panel"><div class="panel-head"><h3>Continue learning</h3><span>Your active courses</span></div>
+      <div class="course-row"><div class="course-icon">🗣️</div><div class="course-info"><strong>Everyday English Speaking</strong><small>Unit 4 · Ordering food</small><div class="progress-line" style="margin-top:8px"><i style="width:65%"></i></div></div><button class="btn small" onclick="lessonAction('Everyday English Speaking')">Continue</button></div>
+      <div class="course-row"><div class="course-icon">📚</div><div class="course-info"><strong>English Grammar Basics</strong><small>Unit 2 · Present simple</small><div class="progress-line" style="margin-top:8px"><i style="width:35%"></i></div></div><button class="btn small secondary" onclick="lessonAction('English Grammar Basics')">Resume</button></div>
+    </div>
+    <div class="panel"><div class="panel-head"><h3>Weekly challenge</h3><span class="tag gold">+200 XP</span></div><div style="font-size:31px;margin:8px 0">🎤</div><strong style="font-size:14px">Speak for 2 minutes</strong><p class="muted" style="font-size:12px;line-height:1.5">Practice introducing yourself in English. Record your answer and build confidence.</p><div class="progress-line"><i style="width:60%"></i></div><p class="muted" style="font-size:11px">3 of 5 practice days completed</p><button class="btn secondary small" onclick="toast('Challenge opened — connect a speaking recorder to enable submissions.')">View challenge</button></div>
+  </div>
+</section>
+<section id="lessonsPage" class="hidden">
+  <div class="panel-head"><div><h3>Explore English lessons</h3><span>Learn at your own pace and earn XP.</span></div><span class="tag purple">6 lessons</span></div>
+  <div class="lesson-grid">
+    <article class="lesson"><span class="emoji">🔤</span><h4>Alphabet & First Words</h4><p>Start with letters, sounds, and useful vocabulary.</p><div class="lesson-footer"><span>Beginner · 10 min</span><button class="btn small" onclick="lessonAction('Alphabet & First Words')">Start · +50 XP</button></div></article>
+    <article class="lesson"><span class="emoji">🐾</span><h4>Animals & Everyday Words</h4><p>Build vocabulary through fun picture-based activities.</p><div class="lesson-footer"><span>Beginner · 12 min</span><button class="btn small" onclick="lessonAction('Animals & Everyday Words')">Start · +50 XP</button></div></article>
+    <article class="lesson"><span class="emoji">🧩</span><h4>Simple Sentences</h4><p>Make sentences like “I can eat an apple.”</p><div class="lesson-footer"><span>Beginner · 15 min</span><button class="btn small" onclick="lessonAction('Simple Sentences')">Start · +75 XP</button></div></article>
+    <article class="lesson"><span class="emoji">☕</span><h4>Everyday Conversation</h4><p>Greetings, introductions, and ordering at a café.</p><div class="lesson-footer"><span>A1 · 15 min</span><button class="btn small" onclick="lessonAction('Everyday Conversation')">Start · +75 XP</button></div></article>
+    <article class="lesson locked"><span class="lock">🔒 PREMIUM</span><span class="emoji">🎧</span><h4>Pronunciation Lab</h4><p>Listen, repeat, and improve your pronunciation.</p><div class="lesson-footer"><span>A1–A2 · 20 min</span><button class="btn small secondary" onclick="paywall()">Unlock</button></div></article>
+    <article class="lesson locked"><span class="lock">🔒 PREMIUM</span><span class="emoji">🎙️</span><h4>Live Speaking Club</h4><p>Practice speaking with teachers and other learners.</p><div class="lesson-footer"><span>All levels · Live</span><button class="btn small secondary" onclick="paywall()">Unlock</button></div></article>
+  </div>
+</section>
+<section id="teachersPage" class="hidden">
+  <div class="panel-head"><div><h3>Meet your English teachers</h3><span>Choose a teacher to guide your learning journey.</span></div><span class="tag">Verified profiles</span></div>
+  <div class="teacher-grid">
+    <article class="teacher-card"><div class="teacher-head"><div class="teacher-avatar">👩🏻‍🏫</div><div><h4>Sarah Mitchell</h4><p>Speaking & pronunciation</p></div></div><p class="bio">Friendly, practical lessons to help you speak naturally and confidently in everyday situations.</p><div class="teacher-meta"><span>⭐ 4.9 · 120 reviews</span><span>Beginner–Intermediate</span></div><button class="btn small" onclick="bookTeacher('Sarah Mitchell')">View / book class</button></article>
+    <article class="teacher-card"><div class="teacher-head"><div class="teacher-avatar">👨🏻‍🏫</div><div><h4>James Carter</h4><p>Grammar & writing</p></div></div><p class="bio">Clear explanations and structured activities that make English grammar easier to understand.</p><div class="teacher-meta"><span>⭐ 4.8 · 96 reviews</span><span>All levels</span></div><button class="btn small" onclick="bookTeacher('James Carter')">View / book class</button></article>
+    <article class="teacher-card"><div class="teacher-head"><div class="teacher-avatar">👩🏽‍🏫</div><div><h4>Amira Hassan</h4><p>English for beginners</p></div></div><p class="bio">Patient, supportive lessons focused on vocabulary, useful phrases, and building confidence.</p><div class="teacher-meta"><span>⭐ 5.0 · 84 reviews</span><span>Beginner</span></div><button class="btn small" onclick="bookTeacher('Amira Hassan')">View / book class</button></article>
+  </div>
+  <div class="notice">Teacher profiles and booking actions are sample content in this prototype. Real scheduling, video calls, and payments need connected services.</div>
+</section>
+<section id="leaderboardPage" class="hidden">
+  <div class="panel" style="max-width:720px"><div class="panel-head"><h3>🏆 Weekly leaderboard</h3><span>Resets every Monday</span></div>
+  <div class="leader-row"><span class="rank">01</span><span>🥇</span><strong>Alex Morgan</strong><span class="xp">2,840 XP</span></div>
+  <div class="leader-row"><span class="rank">02</span><span>🥈</span><strong>You · Jacob D.</strong><span class="xp">1,250 XP</span></div>
+  <div class="leader-row"><span class="rank">03</span><span>🥉</span><strong>Maya Ali</strong><span class="xp">1,180 XP</span></div>
+  <div class="leader-row"><span class="rank">04</span><span>⭐</span><strong>Omar K.</strong><span class="xp">980 XP</span></div>
+  <div class="leader-row"><span class="rank">05</span><span>⭐</span><strong>Lina S.</strong><span class="xp">860 XP</span></div>
+  </div>
+</section>
+<section id="subscriptionPage" class="hidden">
+  <div class="panel-head"><div><h3>Choose your learning plan</h3><span>Upgrade to unlock more ways to learn and practice.</span></div><span class="tag gold">Flexible plans</span></div>
+  <div class="plan-grid">
+    <article class="plan"><span class="tag">START HERE</span><h3>Free</h3><div class="price">SAR 0 <small>/ forever</small></div><ul><li>Selected beginner lessons</li><li>Basic XP and achievements</li><li>Community leaderboard</li><li>Limited practice activities</li></ul><button class="btn secondary" style="width:100%" onclick="toast('You are viewing the Free demo plan.')">Current demo plan</button></article>
+    <article class="plan featured"><span class="tag purple">MOST POPULAR</span><h3>Premium</h3><div class="price">SAR 39 <small>/ month</small></div><ul><li>All self-paced lessons</li><li>Pronunciation practice</li><li>Speaking challenges</li><li>Progress insights and rewards</li><li>Premium learning materials</li></ul><button class="btn" style="width:100%" onclick="subscribe('Premium')">Choose Premium</button></article>
+    <article class="plan"><span class="tag gold">FOR TEAMS</span><h3>Classroom</h3><div class="price">SAR 99 <small>/ month</small></div><ul><li>Teacher tools and class spaces</li><li>Student progress overview</li><li>Assignments and quizzes</li><li>Manage multiple learners</li><li>Priority support</li></ul><button class="btn dark" style="width:100%" onclick="subscribe('Classroom')">Choose Classroom</button></article>
+  </div>
+  <div class="notice"><strong>Demo checkout:</strong> Plan buttons show a sample confirmation only. Connect a payment provider and server-side subscription validation before accepting real payments or granting premium access.</div>
+</section>
+<section id="gamesPage" class="hidden">
+  <div class="welcome"><div><h2>🎮 Learn English by playing</h2><p>Reading, writing and grammar challenges with XP rewards.</p></div><span class="tag">Student practice</span></div>
+  <h2 class="section-title">Choose a learning game</h2>
+  <div class="lesson-grid">
+    <article class="lesson"><div class="emoji">📖</div><h4>Reading Detective</h4><p>Read a short passage and answer a comprehension question.</p><button class="btn small" onclick="startGame('reading')">Play · +30 XP</button></article>
+    <article class="lesson"><div class="emoji">✍️</div><h4>Writing Builder</h4><p>Write a clear sentence using the target vocabulary.</p><button class="btn small" onclick="startGame('writing')">Play · +30 XP</button></article>
+    <article class="lesson"><div class="emoji">🧩</div><h4>Grammar Quest</h4><p>Choose the correct grammar answer and build your streak.</p><button class="btn small" onclick="startGame('grammar')">Play · +30 XP</button></article>
+  </div>
+  <div class="panel" id="gameArea" style="margin-top:16px"><div class="panel-head"><h3>🎯 Your challenge</h3><span>Choose a game to begin</span></div><p class="muted">Complete activities to earn experience points and unlock achievements.</p></div>
+  <h2 class="section-title">English for work — sector stories</h2>
+  <p class="muted">Practice workplace English through short stories, role-play and real situations.</p>
+  <div class="lesson-grid">
+    <article class="lesson"><div class="emoji">🏨</div><h4>Hospitality & Tourism</h4><p>Welcome guests, handle bookings and solve customer requests.</p><button class="btn secondary small" onclick="sectorStory('Hospitality & Tourism','A guest arrives early and asks whether their room is ready. Welcome the guest, explain the situation politely, and offer an option.')">Open story</button></article>
+    <article class="lesson"><div class="emoji">🏥</div><h4>Healthcare</h4><p>Reception, appointments and clear, respectful communication.</p><button class="btn secondary small" onclick="sectorStory('Healthcare','A patient calls to confirm an appointment. Ask for the appointment details and explain how to reschedule politely.')">Open story</button></article>
+    <article class="lesson"><div class="emoji">🛍️</div><h4>Retail & Customer Service</h4><p>Help customers, describe products and manage complaints.</p><button class="btn secondary small" onclick="sectorStory('Retail & Customer Service','A customer says the product they bought is not working. Apologize, ask a helpful question and explain the next step.')">Open story</button></article>
+    <article class="lesson"><div class="emoji">🚚</div><h4>Logistics & Warehousing</h4><p>Discuss deliveries, stock, safety and shift handovers.</p><button class="btn secondary small" onclick="sectorStory('Logistics & Warehousing','A delivery is delayed and your team needs an update. Explain the delay and give a realistic next action.')">Open story</button></article>
+    <article class="lesson"><div class="emoji">💼</div><h4>Office & Business</h4><p>Meetings, emails, teamwork and professional conversations.</p><button class="btn secondary small" onclick="sectorStory('Office & Business','Your manager asks for a short project update in a meeting. Give a clear update and mention one next step.')">Open story</button></article>
+    <article class="lesson"><div class="emoji">🏭</div><h4>Manufacturing & Safety</h4><p>Instructions, equipment, reporting and workplace safety.</p><button class="btn secondary small" onclick="sectorStory('Manufacturing & Safety','You notice a safety issue near a machine. Explain what you noticed and tell a supervisor what action is needed.')">Open story</button></article>
+  </div>
+  <div class="panel" id="storyArea" style="margin-top:16px"><h3>📚 Workplace story room</h3><p class="muted">Choose a sector story above to see a scenario and practice response.</p></div>
+  <div class="notice">These are sample learning activities. Student answers and XP are stored only in this browser demo; real accounts, teacher review and progress tracking need a secure backend.</div>
+</section>
+<section id="teacherPage" class="hidden">
+  <div class="welcome" style="background:linear-gradient(115deg,#202a50,#3f568c)"><div><h2>Teacher Studio 🧑‍🏫</h2><p>Create lessons, guide students, and track class progress.</p></div><span class="tag" style="background:#dff8ed;color:#147956">Teacher workspace</span></div>
+  <div class="stats"><div class="stat"><div class="stat-top">MY STUDENTS</div><strong>48</strong><small>Across 3 classes</small></div><div class="stat"><div class="stat-top">ACTIVE COURSES</div><strong>6</strong><small>2 drafts</small></div><div class="stat"><div class="stat-top">ASSIGNMENTS</div><strong>12</strong><small>4 awaiting review</small></div><div class="stat"><div class="stat-top">CLASS COMPLETION</div><strong>82%</strong><small>This month</small></div></div>
+  <div class="grid2"><div class="panel"><div class="panel-head"><h3>Course management</h3><button class="btn small" onclick="toast('New course form would connect to the course database.')">+ Create course</button></div><div class="course-row"><div class="course-icon">📘</div><div class="course-info"><strong>Beginner English A1</strong><small>24 students · Published</small></div><button class="btn secondary small" onclick="toast('Course editor demo opened.')">Manage</button></div><div class="course-row"><div class="course-icon">🎤</div><div class="course-info"><strong>Speaking Confidence</strong><small>16 students · Published</small></div><button class="btn secondary small" onclick="toast('Course editor demo opened.')">Manage</button></div><div class="course-row"><div class="course-icon">📝</div><div class="course-info"><strong>Everyday Grammar</strong><small>Draft · Not published</small></div><button class="btn secondary small" onclick="toast('Draft editor demo opened.')">Edit</button></div></div>
+  <div class="panel"><div class="panel-head"><h3>Quick teacher tools</h3></div><div class="teacher-tools"><button class="btn" onclick="toast('Create lesson: connect your lesson editor and storage.')">＋ Create lesson</button><button class="btn secondary" onclick="toast('Assignment creator demo opened.')">Create assignment</button><button class="btn secondary" onclick="toast('Student report demo opened.')">Student reports</button><button class="btn secondary" onclick="toast('Classroom manager demo opened.')">Manage classes</button></div><div class="notice">Teachers can draft and publish lessons in the planned product. Teacher approval, role permissions, and content moderation must be enforced by the backend.</div></div></div>
+</section>
+<div class="footer">LinguaQuest prototype · Learn together, level up together.</div>
+</main>
+</div>
+<div id="toast" class="toast hidden"></div>
+<script>
+const pages=['dashboard','lessons','teachers','leaderboard','subscription','teacher','games'];
+let role='student', xp=1250, toastTimer;
+function go(page){pages.forEach(p=>document.getElementById(p+'Page').classList.toggle('hidden',p!==page));document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===page));let titles={dashboard:'Good morning, learner 👋',lessons:'Your lessons',teachers:'Find your teacher',leaderboard:'Your learning community',subscription:'Membership & plans',teacher:'Teacher Studio',games:'Games & Workplace Stories'};document.getElementById('pageTitle').textContent=titles[page]||'LinguaQuest';}
+document.querySelectorAll('#nav button').forEach(b=>b.addEventListener('click',()=>go(b.dataset.page)));
+function toast(msg){let t=document.getElementById('toast');t.textContent=msg;t.classList.remove('hidden');clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.add('hidden'),3200)}
+function lessonAction(name){toast('Lesson opened: '+name+' · Demo lesson activity.');}
+function paywall(){go('subscription');toast('This lesson is part of the Premium plan.')}
+function bookTeacher(name){toast('Teacher profile selected: '+name+'. Booking needs a live scheduling service.')}
+function subscribe(plan){toast(plan+' selected. Demo only — no payment was taken.')}
+
+function startGame(kind){
+ const area=document.getElementById('gameArea');
+ const games={reading:{title:'Reading Detective',passage:'Mona works at a hotel. Every morning, she welcomes guests and answers their questions. Today, a guest asks for directions to the museum.',question:'Where does Mona work?',answers:['At a hotel','At a hospital','At a school'],correct:0},grammar:{title:'Grammar Quest',passage:'Choose the correct sentence:',question:'He ___ to work every day.',answers:['go','goes','going'],correct:1},writing:{title:'Writing Builder',passage:'Writing mission: Write one sentence using the words “customer” and “help”.',question:'Type your sentence below, then submit it for a practice check.',answers:[],correct:0}};
+ const g=games[kind]; if(kind==='writing'){area.innerHTML='<h3>✍️ '+g.title+'</h3><p>'+g.passage+'</p><textarea id="writingAnswer" rows="3" style="width:100%;padding:12px;border:1px solid #e7eaf2;border-radius:10px" placeholder="I help the customer..."></textarea><button class="btn" style="margin-top:10px" onclick="submitWriting()">Submit practice</button>';return;}
+ area.innerHTML='<h3>'+g.title+'</h3><p>'+g.passage+'</p><strong>'+g.question+'</strong><div class="teacher-tools" style="margin-top:12px">'+g.answers.map((a,i)=>`<button class="btn secondary" onclick="answerGame('${kind}',${i})">${a}</button>`).join('')+'</div><p id="gameFeedback" class="muted"></p>';
+}
+function answerGame(kind,index){const correct=kind==='reading'?0:1;const f=document.getElementById('gameFeedback');if(index===correct){xp+=30;const xpNode=document.getElementById('xpValue');if(xpNode)xpNode.textContent=xp.toLocaleString();f.textContent='Correct! +30 XP. Great work!';toast('Correct answer — 30 XP earned.')}else{f.textContent='Not quite. Try again and read the question carefully.';}}
+function submitWriting(){const v=document.getElementById('writingAnswer').value.trim();if(v.length<8){toast('Write a little more before submitting.');return;}xp+=30;const xpNode=document.getElementById('xpValue');if(xpNode)xpNode.textContent=xp.toLocaleString();document.getElementById('gameArea').insertAdjacentHTML('beforeend','<p class="tag">Practice submitted · +30 XP</p><p>Good effort! Your teacher can review writing in the full platform.</p>');toast('Writing practice completed — 30 XP earned.');}
+function sectorStory(title,scenario){document.getElementById('storyArea').innerHTML='<h3>📚 '+title+'</h3><p>'+scenario+'</p><label for="storyReply"><strong>Your response in English</strong></label><textarea id="storyReply" rows="4" style="display:block;width:100%;margin:10px 0;padding:12px;border:1px solid #e7eaf2;border-radius:10px" placeholder="Write what you would say..."></textarea><button class="btn" onclick="submitStory()">Submit response</button><p class="muted">Tip: Use polite phrases, complete sentences and clear next steps.</p>';}
+function submitStory(){const v=document.getElementById('storyReply').value.trim();if(v.length<12){toast('Add a little more detail to your response.');return;}toast('Response saved in this demo. Teacher feedback needs the full platform.');}
+document.getElementById('roleSelect').addEventListener('change',e=>{role=e.target.value;document.getElementById('avatar').textContent=role==='student'?'JD':role==='teacher'?'TM':'AD';if(role==='teacher'){go('teacher');toast('Teacher demo view enabled.')}else if(role==='admin'){go('teacher');toast('Admin preview: connect a protected admin console for real controls.')}else{go('dashboard');toast('Student demo view enabled.')}});
+</script>
+
+<script>
+const arText = {
+"YOUR ENGLISH JOURNEY":"رحلتك في تعلّم الإنجليزية",
+"Good morning, learner 👋":"صباح الخير! 👋",
+"LEARNING SPACE":"مساحة التعلّم",
+"Dashboard":"لوحة التحكم","Lessons":"الدروس","Teachers":"المعلّمون","Leaderboard":"لوحة المتصدرين","Subscription":"الاشتراك","Teacher Studio":"استوديو المعلّم","Games & Stories":"الألعاب والقصص","Games & Workplace Stories":"الألعاب وقصص العمل","Learn English by playing":"تعلّم الإنجليزية باللعب","Reading Detective":"محقق القراءة","Writing Builder":"بناء الكتابة","Grammar Quest":"مغامرة القواعد","English for work — sector stories":"الإنجليزية للعمل — قصص حسب القطاع",
+"Keep your streak alive! 🔥":"حافظ على سلسلة إنجازك! 🔥",
+"Complete one short lesson today and keep building your English confidence.":"أكمل درسًا قصيرًا اليوم، وواصل بناء ثقتك في اللغة الإنجليزية.",
+"Student view":"واجهة الطالب","Teacher view":"واجهة المعلّم","Admin view":"واجهة المدير",
+"Learn English. Play. Level up.":"تعلّم الإنجليزية، استمتع، وتقدّم!",
+"Small lessons, real progress, and rewards that keep you moving.":"دروس قصيرة، وتقدّم حقيقي، ومكافآت تشجّعك على الاستمرار.",
+"Explore lessons →":"استكشف الدروس ←",
+"TOTAL XP":"مجموع نقاط الخبرة","CURRENT LEVEL":"المستوى الحالي","DAY STREAK":"أيام الاستمرار","COMPLETION":"نسبة الإنجاز",
+"English Explorer":"مستكشف الإنجليزية","+120 this week":"＋١٢٠ هذا الأسبوع","7 days":"٧ أيام","Course progress":"تقدّم الدورة",
+"Continue learning":"واصل التعلّم","Your active courses":"دوراتك النشطة","Everyday English Speaking":"محادثات الإنجليزية اليومية","Unit 4 · Ordering food":"الوحدة ٤ · طلب الطعام","Continue":"متابعة",
+"English Grammar Basics":"أساسيات قواعد اللغة الإنجليزية","Unit 2 · Present simple":"الوحدة ٢ · المضارع البسيط","Resume":"استكمال",
+"Weekly challenge":"تحدّي الأسبوع","+200 XP":"＋٢٠٠ نقطة خبرة","Speak for 2 minutes":"تحدّث لمدة دقيقتين",
+"Practice introducing yourself in English. Record your answer and build confidence.":"تدرّب على تقديم نفسك باللغة الإنجليزية. سجّل إجابتك وعزّز ثقتك بنفسك.",
+"3 of 5 practice days completed":"أكملت ٣ أيام من أصل ٥","View challenge":"عرض التحدّي",
+"Your lessons":"دروسك","Explore English lessons":"استكشف دروس اللغة الإنجليزية","Learn at your own pace and earn XP.":"تعلّم بالسرعة التي تناسبك واكسب نقاط الخبرة.","6 lessons":"٦ دروس",
+"Alphabet & First Words":"الحروف والكلمات الأولى","Start with letters, sounds, and useful vocabulary.":"ابدأ بالحروف والأصوات والمفردات المفيدة.","Beginner · 10 min":"مبتدئ · ١٠ دقائق","Start · +50 XP":"ابدأ · ＋٥٠ نقطة",
+"Animals & Everyday Words":"الحيوانات والكلمات اليومية","Build vocabulary through fun picture-based activities.":"طوّر مفرداتك من خلال أنشطة ممتعة تعتمد على الصور.",
+"Simple Sentences":"الجمل البسيطة","Make sentences like “I can eat an apple.”":"كوّن جملًا مثل: «أستطيع أن آكل تفاحة».","Beginner · 15 min":"مبتدئ · ١٥ دقيقة",
+"Everyday Conversation":"المحادثات اليومية","Greetings, introductions, and ordering at a café.":"التحية والتعارف وطلب الطعام في المقهى.","A1 · 15 min":"A1 · ١٥ دقيقة",
+"Pronunciation Lab":"مختبر النطق","Listen, repeat, and improve your pronunciation.":"استمع وكرّر وحسّن نطقك.","A1–A2 · 20 min":"A1–A2 · ٢٠ دقيقة","🔒 PREMIUM":"🔒 مميز","Unlock":"افتح المحتوى",
+"Live Speaking Club":"نادي المحادثة المباشرة","Practice speaking with teachers and other learners.":"تدرّب على التحدّث مع المعلّمين والمتعلّمين الآخرين.","All levels · Live":"جميع المستويات · مباشر",
+"Find your teacher":"ابحث عن معلّمك","Meet your English teachers":"تعرّف على معلّمي اللغة الإنجليزية","Choose a teacher to guide your learning journey.":"اختر معلّمًا ليساعدك في رحلتك التعليمية.","Verified profiles":"ملفات موثّقة",
+"Speaking & pronunciation":"المحادثة والنطق","Friendly, practical lessons to help you speak naturally and confidently in everyday situations.":"دروس ودّية وعملية تساعدك على التحدّث بطلاقة وثقة في المواقف اليومية.",
+"Grammar & writing":"القواعد والكتابة","Clear explanations and structured activities that make English grammar easier to understand.":"شروحات واضحة وأنشطة منظّمة لتسهيل فهم قواعد اللغة الإنجليزية.",
+"English for beginners":"الإنجليزية للمبتدئين","Patient, supportive lessons focused on vocabulary, useful phrases, and building confidence.":"دروس داعمة وهادئة تركّز على المفردات والعبارات المفيدة وبناء الثقة.",
+"Beginner–Intermediate":"مبتدئ–متوسط","Beginner":"مبتدئ","All levels":"جميع المستويات","View / book class":"عرض / حجز درس",
+"Teacher profiles and booking actions are sample content in this prototype. Real scheduling, video calls, and payments need connected services.":"ملفات المعلّمين والحجوزات هنا تجريبية. يتطلّب الجدول الفعلي ومكالمات الفيديو والدفع ربط خدمات خارجية.",
+"Your learning community":"مجتمع التعلّم","🏆 Weekly leaderboard":"🏆 لوحة المتصدرين الأسبوعية","Resets every Monday":"تُحدّث كل يوم اثنين",
+"Membership & plans":"العضوية والباقات","Choose your learning plan":"اختر باقة التعلّم المناسبة","Upgrade to unlock more ways to learn and practice.":"رقِّ اشتراكك لفتح المزيد من طرق التعلّم والتدريب.","Flexible plans":"باقات مرنة",
+"START HERE":"ابدأ من هنا","Free":"مجانية","SAR 0":"٠ ريال","/ forever":"/ مدى الحياة","Selected beginner lessons":"مجموعة مختارة من دروس المبتدئين","Basic XP and achievements":"نقاط خبرة وإنجازات أساسية","Community leaderboard":"لوحة متصدري المجتمع","Limited practice activities":"أنشطة تدريب محدودة","Current demo plan":"الباقة التجريبية الحالية",
+"MOST POPULAR":"الأكثر شعبية","Premium":"مميزة","SAR 39":"٣٩ ريال","/ month":"/ شهريًا","All self-paced lessons":"جميع الدروس الذاتية","Pronunciation practice":"تدريبات النطق","Speaking challenges":"تحديات المحادثة","Progress insights and rewards":"متابعة التقدّم والمكافآت","Premium learning materials":"مواد تعليمية مميزة","Choose Premium":"اشترك في الباقة المميزة",
+"FOR TEAMS":"للفِرق","Classroom":"الفصول الدراسية","SAR 99":"٩٩ ريال","Teacher tools and class spaces":"أدوات المعلّم ومساحات الفصول","Student progress overview":"نظرة عامة على تقدّم الطلاب","Assignments and quizzes":"الواجبات والاختبارات","Manage multiple learners":"إدارة عدة متعلّمين","Priority support":"دعم بأولوية","Choose Classroom":"اختر باقة الفصول",
+"Demo checkout:":"الدفع التجريبي:","Plan buttons show a sample confirmation only. Connect a payment provider and server-side subscription validation before accepting real payments or granting premium access.":"تعرض أزرار الباقات تأكيدًا تجريبيًا فقط. يجب ربط مزوّد دفع والتحقق من الاشتراك على الخادم قبل تحصيل أي مبالغ أو منح صلاحية المحتوى المميز.",
+"Teacher Studio 🧑‍🏫":"استوديو المعلّم 🧑‍🏫","Create lessons, guide students, and track class progress.":"أنشئ الدروس، ووجّه الطلاب، وتابع تقدّم الفصل.","Teacher workspace":"مساحة عمل المعلّم",
+"MY STUDENTS":"طلابي","ACTIVE COURSES":"الدورات النشطة","ASSIGNMENTS":"الواجبات","CLASS COMPLETION":"إنجاز الفصل","Across 3 classes":"في ٣ فصول","2 drafts":"مسودتان","4 awaiting review":"٤ بانتظار المراجعة","This month":"هذا الشهر",
+"Course management":"إدارة الدورات","+ Create course":"+ إنشاء دورة","Beginner English A1":"الإنجليزية للمبتدئين A1","24 students · Published":"٢٤ طالبًا · منشورة","Manage":"إدارة","Speaking Confidence":"الثقة في المحادثة","16 students · Published":"١٦ طالبًا · منشورة","Everyday Grammar":"قواعد اللغة اليومية","Draft · Not published":"مسودة · غير منشورة","Edit":"تعديل",
+"Quick teacher tools":"أدوات المعلّم السريعة","＋ Create lesson":"＋ إنشاء درس","Create assignment":"إنشاء واجب","Student reports":"تقارير الطلاب","Manage classes":"إدارة الفصول",
+"Teachers can draft and publish lessons in the planned product. Teacher approval, role permissions, and content moderation must be enforced by the backend.":"سيتمكن المعلّمون من إعداد الدروس ونشرها في النسخة النهائية. يجب تطبيق موافقات المعلّمين وصلاحيات الأدوار ومراجعة المحتوى من خلال الخادم.",
+"LinguaQuest prototype · Learn together, level up together.":"نموذج LinguaQuest · نتعلّم معًا ونتقدّم معًا."
+};
+const originalTextNodes = [];
+function applyLanguage(lang){
+  const arabic = lang === 'ar';
+  document.documentElement.lang = arabic ? 'ar' : 'en';
+  document.body.classList.toggle('rtl', arabic);
+  document.getElementById('langToggle').textContent = arabic ? 'English' : 'العربية';
+  document.querySelectorAll('#roleSelect option').forEach((o,i)=>{
+    if(!o.dataset.en)o.dataset.en=o.textContent;
+    o.textContent=arabic?['واجهة الطالب','واجهة المعلّم','واجهة المدير'][i]:o.dataset.en;
+  });
+  if(!originalTextNodes.length){
+    const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
+    while(walker.nextNode()){const n=walker.currentNode;if(n.nodeValue.trim())originalTextNodes.push({node:n,en:n.nodeValue});}
+  }
+  originalTextNodes.forEach(({node,en})=>{
+    const key=en.trim();
+    if(arabic && arText[key]) node.nodeValue=en.replace(key,arText[key]);
+    else if(!arabic) node.nodeValue=en;
+  });
+}
+function toggleLanguage(){applyLanguage(document.documentElement.lang==='ar'?'en':'ar');}
+</script>
+
+</body>
+</html>
